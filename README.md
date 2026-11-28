@@ -34,10 +34,9 @@ src/style.css            all styling (CSS variables in :root)
 
 ## Deployment
 
-- **Vercel** — `vercel.json` builds to `dist/` and serves from the domain root (`base: '/'`).
-- **GitHub Pages** — `.github/workflows/deploy.yml` builds with `VITE_BASE=/athan-app/` so assets resolve under the project subpath, then publishes `dist/`.
+Vercel is the deployment target: `vercel.json` builds to `dist/` and serves from the domain root (`base: '/'`).
 
-`vite.config.js` reads `VITE_BASE`, so the same code deploys correctly to both a root domain and a Pages subpath.
+`vite.config.js` reads `VITE_BASE`, so the same code also works under a subpath. GitHub Pages is currently **not enabled** on this repository, which made the old Pages workflows fail (and the two of them cancelled each other on every push), so they were removed. To publish on Pages later: enable it under *Settings → Pages → Source: GitHub Actions*, then build with `VITE_BASE=/athan-app/` before uploading `dist/`.
 
 ## Data sources
 
