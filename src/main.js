@@ -1,4 +1,7 @@
 import './style.css';
+import { inject } from '@vercel/analytics';
+
+if (import.meta.env.PROD) inject();
 import { SURAHS, PRAYER_NAMES, ATHAN_SOURCES } from './data/surahs.js';
 import { fetchPrayerTimes, getNextPrayer }      from './modules/prayers.js';
 import { FallbackAudio, AthanManager, QuranManager } from './modules/audio.js';
