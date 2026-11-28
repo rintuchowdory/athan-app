@@ -10,6 +10,8 @@ permissions:
   pages: write
   id-token: write
 
+# Single deploy workflow for Pages. A second one with the same concurrency
+# group used to cancel this job on every push.
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -25,6 +27,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_BASE: /athan-app/
+      - run: test -f dist/index.html && echo "✅ Build OK"
+      - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

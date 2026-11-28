@@ -67,15 +67,18 @@ export const PRAYER_NAMES = [
   { key:'Isha',    en:'Isha',    ar:'العشاء' },
 ];
 
+// islamcan.com is the only adhan mirror that still resolves; the old
+// islamiccdn.com host no longer exists in DNS. Each entry lists a primary
+// host and a no-www fallback so one dead host does not kill the stream.
 export const ATHAN_SOURCES = [
   { name:'Makkah Athan',  place:'Grand Mosque',      icon:'🕋',
-    urls:['https://islamiccdn.com/audio/azan/azan1.mp3','https://www.islamcan.com/audio/adhan/azan1.mp3'] },
+    urls:['https://www.islamcan.com/audio/adhan/azan1.mp3','https://islamcan.com/audio/adhan/azan1.mp3'] },
   { name:'Madinah Athan', place:"Prophet's Mosque",  icon:'🌙',
-    urls:['https://islamiccdn.com/audio/azan/azan2.mp3','https://www.islamcan.com/audio/adhan/azan2.mp3'] },
+    urls:['https://www.islamcan.com/audio/adhan/azan2.mp3','https://islamcan.com/audio/adhan/azan2.mp3'] },
   { name:'Al-Aqsa Athan', place:'Jerusalem',          icon:'🎵',
-    urls:['https://islamiccdn.com/audio/azan/azan3.mp3','https://www.islamcan.com/audio/adhan/azan3.mp3'] },
+    urls:['https://www.islamcan.com/audio/adhan/azan3.mp3','https://islamcan.com/audio/adhan/azan3.mp3'] },
   { name:'Egypt Classic', place:'Cairo Style',        icon:'🌟',
-    urls:['https://islamiccdn.com/audio/azan/azan4.mp3','https://www.islamcan.com/audio/adhan/azan4.mp3'] },
+    urls:['https://www.islamcan.com/audio/adhan/azan4.mp3','https://islamcan.com/audio/adhan/azan4.mp3'] },
 ];
 
 export const QURAN_CDN = 'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/';

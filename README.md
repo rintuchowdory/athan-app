@@ -1,16 +1,48 @@
-# React + Vite
+# Athan — Prayer Times & Quran
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page Islamic companion app: prayer times, adhan audio, full Quran recitation and a qibla compass. Plain HTML/CSS/JS bundled with Vite, no framework.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Prayer times** — daily times for any city via [aladhan.com](https://aladhan.com/prayer-times-api), with Hijri date and a live countdown to the next prayer. The countdown is computed in the *selected city's* timezone (from the API `meta.timezone`), so it stays correct when you look up a city abroad.
+- **Calculation methods** — ISNA, MWL, Umm al-Qura, Egyptian, Diyanet, Karachi, Gulf, Moscow.
+- **Athan** — four adhan styles, with a synthesized tone as a last-resort fallback if every stream host is unreachable.
+- **Quran** — all 114 surahs, Mishary Al-Afasy recitation, searchable, with auto-advance to the next surah.
+- **Qibla** — bearing to the Kaaba from your coordinates (Geolocation API, falls back to a default location if permission is denied).
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev      # http://localhost:4000
+npm run build    # → dist/
+npm run preview  # serve dist/
+```
 
-## Expanding the ESLint configuration
+## Project layout
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+index.html               markup for all five panels
+src/main.js              app controller: state, rendering, countdown, navigation
+src/data/surahs.js       surah metadata, prayer names, athan sources
+src/modules/prayers.js   aladhan API client + next-prayer logic
+src/modules/audio.js     FallbackAudio / AthanManager / QuranManager
+src/modules/qibla.js     qibla bearing + geolocation
+src/utils/helpers.js     time formatting, progress bar, toast
+src/style.css            all styling (CSS variables in :root)
+```
+
+## Deployment
+
+- **Vercel** — `vercel.json` builds to `dist/` and serves from the domain root (`base: '/'`).
+- **GitHub Pages** — `.github/workflows/deploy.yml` builds with `VITE_BASE=/athan-app/` so assets resolve under the project subpath, then publishes `dist/`.
+
+`vite.config.js` reads `VITE_BASE`, so the same code deploys correctly to both a root domain and a Pages subpath.
+
+## Data sources
+
+| Data | Source |
+| --- | --- |
+| Prayer times, Hijri date | `api.aladhan.com` |
+| Quran recitation | `cdn.islamic.network` |
+| Adhan audio | `islamcan.com` |
